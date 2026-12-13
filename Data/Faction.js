@@ -3969,10 +3969,10 @@ function reversLookUp(code) {
     if (names != undefined) {
         var splitNames = names.split(":");
         if (splitNames[0] != "n") {
-            document.getElementById("fname1").value = splitNames[0];
+            document.getElementById("fname1").value = splitNames[0].replaceAll("%20", " ");
         }
         if (splitNames[1] != "r") {
-            document.getElementById("fname").value = splitNames[1];
+            document.getElementById("fname").value = splitNames[1].replaceAll("%20", " ");
         }
     }
 
