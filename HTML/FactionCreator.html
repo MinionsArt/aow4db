@@ -67,10 +67,10 @@
 
                                             .affinityRow {
                                                 display: grid;
-                                                grid-template-columns: auto 1fr auto;
+                                                grid-template-columns: auto 1fr auto auto;
                                                 grid-template-areas:
-                                                    "sigil . extraLabel"
-                                                    "sigil totals extra";
+                                                    "sigil . extraLabel ."
+                                                    "sigil totals extra dice";
                                                 column-gap: 10px;
                                                 align-items: center;
                                             }
@@ -97,6 +97,11 @@
                                             .extraAffinityArrows {
                                                 display: flex;
                                                 flex-direction: column;
+                                            }
+
+                                            #randomiseButton {
+                                                grid-area: dice;
+                                                padding: 0;
                                             }
 
                                             .labelIcon {
@@ -725,10 +730,6 @@
 
                 <button class="button-random" id="copyButton" onclick="myFunction()">Copy</button><br />
             </div>
-            <div style="display: flex; flex-direction: row; justify-content: space-around">
-                <button class="button-random" onclick="SetRandomStart(true)">Randomise</button><br />
-              
-            </div>
         </div>
 
         <div class="factioncreator" id="capture">
@@ -825,6 +826,9 @@
                                     </div>
                                 </div>
                             </div>
+                            <button class="button" id="randomiseButton" title="Randomise" onclick="SetRandomStart(true)">
+                                <img src="/aow4db/Icons/Interface/randomise_dice.svg" width="34" height="34" />
+                            </button>
                         </div>
                         <hr />
                     </div>
