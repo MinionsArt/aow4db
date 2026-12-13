@@ -1591,6 +1591,10 @@ function createButtonText(origin, type) {
         span.innerHTML += " <pantheon></pantheon>";
     }
 
+    for (const icon of span.children) {
+        icon.classList.add("labelIcon");
+    }
+
     if (type === "Signature" && "hero_property" in origin) {
         const affinityText = document.createElement("div");
         affinityText.style = "position: absolute; left: 0;";

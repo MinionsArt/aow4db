@@ -32,6 +32,80 @@
                                                 font-size: 14px;
                                             }
 
+                                            .sectionHeading {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .button.heading-clear-btn {
+                                                padding: 0 2px;
+                                            }
+
+                                            .heading-clear-btn img {
+                                                height: 16px;
+                                            }
+
+                                            #fname1,
+                                            #fname {
+                                                margin-left: 5px;
+                                            }
+
+                                            #originButtonAscension,
+                                            #originButtonAmbition {
+                                                margin-top: 8px;
+                                                left: 0;
+                                            }
+
+                                            .affinityRow {
+                                                display: grid;
+                                                grid-template-columns: auto 1fr auto;
+                                                grid-template-areas:
+                                                    "sigil . extraLabel"
+                                                    "sigil totals extra";
+                                                column-gap: 10px;
+                                                align-items: center;
+                                            }
+
+                                            .extraAffinityLabel {
+                                                grid-area: extraLabel;
+                                            }
+
+                                            #extraAffinity {
+                                                grid-area: extra;
+                                                max-width: 300px;
+                                                display: flex;
+                                                justify-content: space-evenly;
+                                                background-color: #f0f8ff2b;
+                                                position: relative;
+                                                padding: 4px 0;
+                                            }
+
+                                            .extraAffinityItem {
+                                                display: flex;
+                                                height: 50px;
+                                            }
+
+                                            .extraAffinityArrows {
+                                                display: flex;
+                                                flex-direction: column;
+                                            }
+
+                                            .labelIcon {
+                                                top: 0;
+                                                margin-top: 0;
+                                                vertical-align: middle;
+                                            }
+
+                                            #selected-options-container .button-inset {
+                                                padding-left: 0;
+                                            }
+
+                                            #buttonContainer,
+                                            #buttonContainer5 {
+                                                margin-top: 8px;
+                                            }
+
                                             /* CSS styles for buttons */
                                             .button {
                                                 background-color: #007bff00;
@@ -42,6 +116,7 @@
                                                 justify-content: space-between;
 
                                                 align-items: center;
+                                                gap: 8px;
 
                                                 cursor: pointer;
                                             }
@@ -98,9 +173,10 @@
                                                 border: none;
                                                 cursor: pointer;
                                                 position: relative;
-                                                left: 30px;
+                                                margin-left: 30px;
 
                                                 align-items: center;
+                                                gap: 8px;
 
                                                 display: flex;
                                                 justify-content: space-between;
@@ -230,7 +306,16 @@
 
                                             .subDivider {
                                                 display: flex;
-                                                justify-content: space-between;
+                                                gap: 20px;
+                                            }
+
+                                            .subDivider > div {
+                                                flex: 1;
+                                            }
+
+                                            .playerSigil {
+                                                grid-area: sigil;
+                                                position: relative;
                                             }
 
 
@@ -265,18 +350,22 @@
                                                 height: fit-content;
                                             }
 
-                                            .subSubDiv {
-                                                min-height: 240px;
-                                                width: 350px;
+                                                                                        #buttonContainer7,
+                                            #buttonContainer15 {
+                                                margin-top: 20px;
+                                            }
+
+                                            #originButtonCulture {
+                                                margin-top: 8px;
                                             }
 
                                             .subSubDiv2 {
                                                 min-height: 130px;
-                                                width: 350px;
+                                                margin-top: 16px;
                                             }
 
                                             .shield {
-                                                float: left;
+                                                display: block;
                                             }
 
                                             .symbol {
@@ -326,7 +415,9 @@
                                                
                                                 position: relative;
 
-                                                width: 700px;
+                                                box-sizing: border-box;
+                                                width: 720px;
+                                                padding: 0 10px;
 
                                                 background-image: url(/aow4db/Icons/tooltipBG.png);
 
@@ -341,11 +432,16 @@
                                                 text-shadow: 2px 2px black;
                                             }
 
+                                            .container hr {
+                                                margin: 12px 0;
+                                            }
+
                                             .affinityText {
-                                                top: 20px;
+                                                grid-area: totals;
+                                                align-self: start;
+                                                padding-top: 4px;
                                                 max-width: 300px;
                                                 font-size: 15px;
-                                                position: relative;
                                             }
 
                                             .factioncreator {
@@ -467,6 +563,11 @@
                                                filter: brightness(200%);
                                                 background-color: transparent;
                                                 border: none;
+                                            }
+
+                                            .AddSubtract.AddSubtractDown,
+                                            .AddSubtract.AddSubtractDown:hover {
+                                                margin-top: -6px;
                                             }
 
                                             .sortingButton:hover {
@@ -595,116 +696,105 @@
         <div class="factioncreator" id="capture">
             <div class="typeHolder" id="factioncreator">
                 <div class="container">
-                    <div style="height: 90px">
-                        <div class="playerSigil">
-                            <!-- <canvas id="myCanvas" class="shield" width="70" height="70" style="float:left"></canvas>
-                        <canvas class="symbol" id="myCanvas2" width="50" height="50" style="float:left"></canvas>-->
-                            <img
-                                class="shield"
-                                id="shield"
-                                src="/aow4db/Icons/Interface/Sigil.png"
-                                width="70px"
-                                height="70px" />
-                            <img class="symbol" id="symbol" src="/aow4db/Icons/Interface/symbol.png" height="45px" />
-                        </div>
+                    <div>
                         <!--  <button class="test" id="shieldColor" onclick="ChangeShieldCol()"> </button>
                     <button class="test" id="symbolColor" onclick="ChangeSymbolCol()"> </button>-->
-                        <div style="display: flex; flex-direction: row; justify-content: space-between">
+                        <div class="affinityRow">
+                            <div class="playerSigil">
+                                <!-- <canvas id="myCanvas" class="shield" width="70" height="70" style="float:left"></canvas>
+                            <canvas class="symbol" id="myCanvas2" width="50" height="50" style="float:left"></canvas>-->
+                                <img
+                                    class="shield"
+                                    id="shield"
+                                    src="/aow4db/Icons/Interface/Sigil.png"
+                                    width="70px"
+                                    height="70px" />
+                                <img class="symbol" id="symbol" src="/aow4db/Icons/Interface/symbol.png" height="45px" />
+                            </div>
                             <div id="currentAffinity" class="affinityText"></div>
-                            <div>
-                                Extra Affinity Points
-                                <div
-                                    id="extraAffinity"
-                                    style="
-                                        max-width: 300px;
-                                        display: flex;
-                                        justify-content: space-evenly;
-                                        background-color: #f0f8ff2b;
-                                        position: relative;
-                                    ">
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraOrder"></div>
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('order','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('order','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                            <span class="extraAffinityLabel">Extra Affinity Points</span>
+                            <div id="extraAffinity">
+                                <div class="extraAffinityItem">
+                                    <div id="extraOrder"></div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('order','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('order','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
+                                </div>
 
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraChaos"></div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraChaos"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('chaos','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('chaos','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
+                                </div>
 
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraNature"></div>
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('nature','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('nature','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraNature"></div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('nature','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('nature','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraShadow"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraShadow"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('shadow','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('shadow','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraMaterium"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraMaterium"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('materium','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('materium','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('materium','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('materium','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraAstral"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraAstral"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('astral','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('astral','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('astral','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('astral','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <br />
                         <hr />
                     </div>
 
                     <div class="subDivider">
-                        <div style="width: 280px">
+                        <div>
                             <div class="subSubDiv">
-                                <div style="min-height: 200px">
+                                <div>
                                     <span class="small_title"> Ruler</span>
                                     <input
                                         type="text"
@@ -741,15 +831,16 @@
                                             id="originButtonTome"
                                             onclick="SetupButtons(event,'Tome')"></button>
                                     </div>
-                                    <br /><br />
                                     <div id="buttonContainer7">
-                                        <span class="small_title"> Ascension</span>
-                                        <button
-                                            style="float: right; color: red"
-                                            class="button"
-                                            onclick="ClearAscensionSkill()">
-                                            <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
-                                        </button>
+                                        <div class="sectionHeading">
+                                            <span class="small_title"> Ascension</span>
+                                            <button
+                                                class="button heading-clear-btn"
+                                                title="Clear ascension"
+                                                onclick="ClearAscensionSkill()">
+                                                <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
+                                            </button>
+                                        </div>
                                         <button
                                             class="button-inset"
                                             id="originButtonAscension"
@@ -760,15 +851,16 @@
                                                 height="20px" />
                                         </button>
                                     </div>
-                                    <br /><br />
                                     <div id="buttonContainer15">
-                                        <span class="small_title"> Ambition</span>
-                                        <button
-                                            style="float: right; color: red"
-                                            class="button"
-                                            onclick="ClearAmbition()">
-                                            <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
-                                        </button>
+                                        <div class="sectionHeading">
+                                            <span class="small_title"> Ambition</span>
+                                            <button
+                                                class="button heading-clear-btn"
+                                                title="Clear ambition"
+                                                onclick="ClearAmbition()">
+                                                <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
+                                            </button>
+                                        </div>
                                         <button
                                             class="button-inset"
                                             id="originButtonAmbition"
@@ -798,8 +890,8 @@
                             </div>-->
                         </div>
 
-                        <div style="width: 300px">
-                            <div class="subSubDiv" style="min-height: 200px">
+                        <div>
+                            <div class="subSubDiv">
                                 <span class="small_title"> Race</span>
                                 <input
                                     type="text"
@@ -875,12 +967,12 @@
 
                         <span class="small_title"> Tome Path</span>
 
-                        <button style="float: right; color: red" class="button" onclick="ClearTomePath()">
+                        <button style="float: right; color: red; gap: 4px" class="button" onclick="ClearTomePath()">
                             <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" /> Clear All
                         </button>
                         <br />
                         <div
-                            style="display: grid; grid-template-columns: repeat(8, 2fr); margin: 15px"
+                            style="display: grid; grid-template-columns: repeat(8, 2fr); row-gap: 8px; margin: 15px"
                             id="tomePathButton"></div>
                     </div>
                 </div>
