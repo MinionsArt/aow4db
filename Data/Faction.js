@@ -1485,6 +1485,10 @@ function createImage(type, origin) {
             break;*/
     }
 
+    if (type === "Origin" || type === "SubType") {
+        image.className = "rulerPortrait";
+    }
+
     return image;
 }
 
