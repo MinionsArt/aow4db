@@ -2246,6 +2246,7 @@ function ShowCombatSpellsOverview(list) {
 
         // Create a human-friendly section title
         const heading = document.createElement("div");
+        heading.className = "overviewHeading";
         heading.innerHTML = type.replaceAll("<hyperlink>", ""); // helper function
         section.appendChild(heading);
 
@@ -2279,14 +2280,16 @@ function applyTextColor(element, colors) {
 function CreateSpellIcon(listEntry, colorEntry) {
     // var Color = ["green", "blue"];
     var spell = document.createElement("button");
+    var Color = [];
     if ("affinities" in colorEntry) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
+        Color = GetColors(colorEntry.affinities);
     }
+    applyTextColor(spell, Color);
 
     spell.className = "overview_list_entry";
     var text = document.createElement("div");
     var tier = document.createElement("div");
+    tier.className = "overviewTier";
     text.innerHTML = " " + listEntry.name;
     tier.innerHTML = romanize(listEntry.tier) + " ";
     //tier.setAttribute("style", " top: 50%;left: 50%;");
@@ -2362,14 +2365,17 @@ function GetColors(affinity) {
 function CreateUnitIcon(listEntry, colorEntry) {
     const listEntryLoc = findBy(jsonUnitsLocalized, "resid", listEntry.resid);
     var spell = document.createElement("button");
+    var Color = [];
     if (colorEntry != null) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
+        Color = GetColors(colorEntry.affinities);
     }
+    applyTextColor(spell, Color);
     spell.className = "overview_list_entry";
+    var tier = document.createElement("div");
+    tier.className = "overviewTier";
+    tier.innerHTML = romanize(listEntry.tier);
     var text = document.createElement("div");
-    text.innerHTML =
-        romanize(listEntry.tier) + " " + getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
+    text.innerHTML = getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
 
     // document.getElementById("hiddentooltips").appendChild(iDiv);
     var allAbilities = document.createElement("span");
@@ -2411,6 +2417,7 @@ function CreateUnitIcon(listEntry, colorEntry) {
 
     addTooltipListeners(spell, allAbilities);
 
+    spell.appendChild(tier);
     spell.appendChild(text);
     return spell;
 }
@@ -2423,7 +2430,8 @@ function ShowUnitsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    heading.innerHTML = "Units"; // helper function
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<unit></unit> Units"; // helper function
     section.appendChild(heading);
     for (let i = 0; i < jsonUnits.length; i++) {
         if (currentCulture.name.indexOf(jsonUnits[i].culture_name) != -1 && jsonUnits[i].id != "") {
@@ -2460,7 +2468,8 @@ function ShowUpgradesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    heading.innerHTML = "City Structures"; // helper function
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<structure></structure> City Structures"; // helper function
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -2576,6 +2585,7 @@ function ShowPassivesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
+    heading.className = "overviewHeading";
     heading.innerHTML = "Passives";
 
     section.appendChild(heading);
@@ -2616,6 +2626,7 @@ function ShowSPIOverview(list) {
     section.classList.add("column");
 
     const heading = document.createElement("div");
+    heading.className = "overviewHeading";
     heading.innerHTML = "Special Province Impr.";
 
     section.appendChild(heading);
@@ -2651,6 +2662,11 @@ function ShowSPIOverview(list) {
                 smallIcon.setAttribute("width", "20px");
 
                 spell.appendChild(smallIcon);
+                const provinceIcon = text.firstElementChild;
+                if (provinceIcon) {
+                    provinceIcon.classList.add("provinceIcon");
+                    spell.appendChild(provinceIcon);
+                }
                 spell.appendChild(text);
                 section.append(spell);
 
@@ -2688,7 +2704,8 @@ function ShowSiegeProjectsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    heading.innerHTML = "Siege Projects";
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<siegehealthdamage></siegehealthdamage> Siege Projects";
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
