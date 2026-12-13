@@ -2419,7 +2419,7 @@ function ShowUnitsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    heading.innerHTML = "<br>" + "Units:<br>"; // helper function
+    heading.innerHTML = "Units"; // helper function
     section.appendChild(heading);
     for (let i = 0; i < jsonUnits.length; i++) {
         if (currentCulture.name.indexOf(jsonUnits[i].culture_name) != -1 && jsonUnits[i].id != "") {
@@ -2447,6 +2447,8 @@ function ShowUnitsOverview(list) {
 }
 
 function ShowUpgradesOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2454,9 +2456,7 @@ function ShowUpgradesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "City Structures:<br>"; // helper function
-    }
+    heading.innerHTML = "City Structures"; // helper function
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -2563,6 +2563,8 @@ function ShowHeroSkillsOverview(list) {
 }
 
 function ShowPassivesOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2570,9 +2572,7 @@ function ShowPassivesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Passives:<br>";
-    }
+    heading.innerHTML = "Passives";
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -2604,15 +2604,15 @@ function ShowPassivesOverview(list) {
 }
 
 function ShowSPIOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
     section.classList.add("column");
 
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Special Province Impr.:<br>";
-    }
+    heading.innerHTML = "Special Province Impr.";
 
     section.appendChild(heading);
 
@@ -2675,6 +2675,8 @@ function ShowSPIOverview(list) {
 }
 
 function ShowSiegeProjectsOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2682,9 +2684,7 @@ function ShowSiegeProjectsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Siege Projects:<br>";
-    }
+    heading.innerHTML = "Siege Projects";
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {

@@ -65,6 +65,7 @@
                                                 padding: 6px;
                                                 min-height: 100px;
                                                 width: 100%;
+                                                box-sizing: border-box;
                                             }
 
                                             /* CSS styles for origin buttons */
@@ -350,6 +351,7 @@
                                             .factioncreator {
                                                 position: relative;
                                                 display: flex;
+                                                flex-wrap: wrap;
 
                                                 justify-content: center;
                                             }
@@ -363,19 +365,68 @@
                                             }
 
                                             .overview {
-                                                max-height: 650px;
-                                                display: flex;
-                                                align-content: flex-start;
-                                                align-items: flex-start;
-                                                flex-wrap: wrap;
-                                                flex-direction: column;
+                                                column-width: 186px;
+                                                column-gap: 0;
                                             }
 
                                             .column {
-                                                padding: 6px;
+                                                padding: 6px 3px;
                                                 font-size: 14px;
                                                 font-family: "Decorative";
                                                 color: burlywood;
+                                                break-inside: avoid;
+                                            }
+
+                                            #overviewColumn {
+                                                flex: 1 1 0;
+                                                min-width: 372px;
+                                                margin-left: 8px;
+                                            }
+
+                                            .overviewToolbar {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .overviewToolbar button {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .overviewToolbar favourite {
+                                                top: -1px;
+                                                max-height: 12px;
+                                            }
+
+                                            #toggleButton {
+                                                white-space: nowrap;
+                                            }
+
+                                            #overviewColumn.overviewHidden {
+                                                flex: 0 0 auto;
+                                                min-width: 0;
+                                            }
+
+                                            #overviewColumn.overviewHidden .button-random {
+                                                display: none;
+                                            }
+
+                                            @media (min-width: 880px) {
+                                                .factioncreator.overviewHidden {
+                                                    display: grid;
+                                                    grid-template-columns: 1fr auto minmax(max-content, 1fr);
+                                                }
+
+                                                .factioncreator.overviewHidden #factioncreator {
+                                                    grid-column: 2;
+                                                }
+
+                                                .factioncreator.overviewHidden #overviewColumn {
+                                                    grid-column: 3;
+                                                    justify-self: start;
+                                                }
                                             }
 
                                             .overview_list_entry {
@@ -384,8 +435,8 @@
                                                 min-width: 180px;
                                                 min-height: 30px;
                                                 max-width: 180px;
-                                                text-overflow: ellipsis;
-                                                white-space: nowrap;
+                                                align-items: center;
+                                                overflow-wrap: anywhere;
                                                 border-width: 3px;
                                                 border-style: solid;
                                                 border-image: url(/aow4db/Icons/9slicetooltip.png);
@@ -835,29 +886,33 @@
                 </div>
                  
             </div>
-             <button class="button-overview" style="left: 0px" id="toggleButton">◀ Hide Overview</button>
-            <div style="color: white; display: block" id="overviewPanel">
-                <button class="button-random" onclick="ResetHighlights()" id="toggleButton1">
-                    Reset <favourite></favourite>
-                </button>
-                <button class="button-random" onclick="ShowHideUnFavs()" id="toggleButton2">
-                    Show/Hide non-<favourite></favourite>
-                </button>
-                <p><span id="active-indices"></span></p>
-                <div class="overview" id="mainoverview">
-                    <div class="column" id="overviewHeroSkillsHolder"></div>
-                    <div class="column" id="overviewPassivesHolder"></div>
-                    <div class="column" id="overviewSummonHolder"></div>
-                    <div class="column" id="overviewCombatSpellsHolder"></div>
-                    <div class="column" id="overviewTransformationsHolder"></div>
-                    <div class="column" id="overviewEnchantmentsHolder"></div>
-                    <div class="column" id="overviewOtherSpellHolder"></div>
+            <div id="overviewColumn">
+                <div class="overviewToolbar">
+                    <button class="button-overview" style="left: 0px" id="toggleButton">◀ Hide Overview</button>
+                    <button class="button-random" onclick="ResetHighlights()" id="toggleButton1">
+                        Reset <favourite></favourite>
+                    </button>
+                    <button class="button-random" onclick="ShowHideUnFavs()" id="toggleButton2">
+                        Show/Hide non-<favourite></favourite>
+                    </button>
+                </div>
+                <div style="color: white; display: block" id="overviewPanel">
+                    <p><span id="active-indices"></span></p>
+                    <div class="overview" id="mainoverview">
+                        <div class="column" id="overviewHeroSkillsHolder"></div>
+                        <div class="column" id="overviewPassivesHolder"></div>
+                        <div class="column" id="overviewSummonHolder"></div>
+                        <div class="column" id="overviewCombatSpellsHolder"></div>
+                        <div class="column" id="overviewTransformationsHolder"></div>
+                        <div class="column" id="overviewEnchantmentsHolder"></div>
+                        <div class="column" id="overviewOtherSpellHolder"></div>
 
-                    <div class="column" id="overviewUnitsHolder"></div>
-                    <div class="column" id="overviewUpgradesHolder"></div>
-                    <div class="column" id="overviewSPIHolder"></div>
-                    <div class="column" id="overviewSiegeHolder"></div>
-                    <div class="column" id="overviewEmpireHolder"></div>
+                        <div class="column" id="overviewUnitsHolder"></div>
+                        <div class="column" id="overviewUpgradesHolder"></div>
+                        <div class="column" id="overviewSPIHolder"></div>
+                        <div class="column" id="overviewSiegeHolder"></div>
+                        <div class="column" id="overviewEmpireHolder"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1082,13 +1137,19 @@
 
             document.getElementById("toggleButton").addEventListener("click", function (event) {
                 const panel = document.getElementById("overviewPanel");
+                const column = document.getElementById("overviewColumn");
+                const layout = document.getElementById("capture");
 
                 if (panel.style.display === "none" || panel.style.display === "") {
                     event.target.innerHTML = "◀ Hide Overview";
                     panel.style.display = "block"; // Show the panel
+                    column.classList.remove("overviewHidden");
+                    layout.classList.remove("overviewHidden");
                 } else {
                     event.target.innerHTML = "▶ Show Overview";
                     panel.style.display = "none"; // Hide the panel
+                    column.classList.add("overviewHidden");
+                    layout.classList.add("overviewHidden");
                 }
             });
 
