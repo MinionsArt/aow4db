@@ -32,6 +32,93 @@
                                                 font-size: 14px;
                                             }
 
+                                            .sectionHeading {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .button.heading-clear-btn {
+                                                padding: 0 2px;
+                                            }
+
+                                            .heading-clear-btn img {
+                                                height: 16px;
+                                            }
+
+                                            #fname1,
+                                            #fname {
+                                                margin-left: 5px;
+                                            }
+
+                                            #originButtonAscension,
+                                            #originButtonAmbition {
+                                                margin-top: 8px;
+                                                left: 0;
+                                            }
+
+                                            .rulerPortrait {
+                                                box-sizing: border-box;
+                                                padding: 4px;
+                                                border-radius: 50%;
+                                                background-image: url("/aow4db/Icons/Interface/portrait_ring.png");
+                                                background-size: 100% 100%;
+                                            }
+
+                                            .affinityRow {
+                                                display: grid;
+                                                grid-template-columns: auto 1fr auto auto;
+                                                grid-template-areas:
+                                                    "sigil . extraLabel ."
+                                                    "sigil totals extra dice";
+                                                column-gap: 10px;
+                                                align-items: center;
+                                            }
+
+                                            .extraAffinityLabel {
+                                                grid-area: extraLabel;
+                                            }
+
+                                            #extraAffinity {
+                                                grid-area: extra;
+                                                max-width: 300px;
+                                                display: flex;
+                                                justify-content: space-evenly;
+                                                background-color: #f0f8ff2b;
+                                                position: relative;
+                                                padding: 4px 0;
+                                            }
+
+                                            .extraAffinityItem {
+                                                display: flex;
+                                                height: 50px;
+                                            }
+
+                                            .extraAffinityArrows {
+                                                display: flex;
+                                                flex-direction: column;
+                                            }
+
+                                            #randomiseButton {
+                                                grid-area: dice;
+                                                padding: 0;
+                                            }
+
+                                            .labelIcon {
+                                                top: 0;
+                                                margin-top: 0;
+                                                vertical-align: middle;
+                                            }
+
+                                            #selected-options-container .button-inset {
+                                                padding-left: 0;
+                                            }
+
+                                            #buttonContainer,
+                                            #buttonContainer5 {
+                                                margin-top: 8px;
+                                            }
+
                                             /* CSS styles for buttons */
                                             .button {
                                                 background-color: #007bff00;
@@ -42,6 +129,7 @@
                                                 justify-content: space-between;
 
                                                 align-items: center;
+                                                gap: 8px;
 
                                                 cursor: pointer;
                                             }
@@ -65,6 +153,7 @@
                                                 padding: 6px;
                                                 min-height: 100px;
                                                 width: 100%;
+                                                box-sizing: border-box;
                                             }
 
                                             /* CSS styles for origin buttons */
@@ -97,9 +186,10 @@
                                                 border: none;
                                                 cursor: pointer;
                                                 position: relative;
-                                                left: 30px;
+                                                margin-left: 30px;
 
                                                 align-items: center;
+                                                gap: 8px;
 
                                                 display: flex;
                                                 justify-content: space-between;
@@ -229,7 +319,16 @@
 
                                             .subDivider {
                                                 display: flex;
-                                                justify-content: space-between;
+                                                gap: 20px;
+                                            }
+
+                                            .subDivider > div {
+                                                flex: 1;
+                                            }
+
+                                            .playerSigil {
+                                                grid-area: sigil;
+                                                position: relative;
                                             }
 
 
@@ -264,18 +363,22 @@
                                                 height: fit-content;
                                             }
 
-                                            .subSubDiv {
-                                                min-height: 240px;
-                                                width: 350px;
+                                                                                        #buttonContainer7,
+                                            #buttonContainer15 {
+                                                margin-top: 20px;
+                                            }
+
+                                            #originButtonCulture {
+                                                margin-top: 8px;
                                             }
 
                                             .subSubDiv2 {
                                                 min-height: 130px;
-                                                width: 350px;
+                                                margin-top: 16px;
                                             }
 
                                             .shield {
-                                                float: left;
+                                                display: block;
                                             }
 
                                             .symbol {
@@ -325,7 +428,9 @@
                                                
                                                 position: relative;
 
-                                                width: 700px;
+                                                box-sizing: border-box;
+                                                width: 720px;
+                                                padding: 0 10px;
 
                                                 background-image: url(/aow4db/Icons/tooltipBG.png);
 
@@ -340,16 +445,22 @@
                                                 text-shadow: 2px 2px black;
                                             }
 
+                                            .container hr {
+                                                margin: 12px 0;
+                                            }
+
                                             .affinityText {
-                                                top: 20px;
+                                                grid-area: totals;
+                                                align-self: start;
+                                                padding-top: 4px;
                                                 max-width: 300px;
                                                 font-size: 15px;
-                                                position: relative;
                                             }
 
                                             .factioncreator {
                                                 position: relative;
                                                 display: flex;
+                                                flex-wrap: wrap;
 
                                                 justify-content: center;
                                             }
@@ -363,19 +474,79 @@
                                             }
 
                                             .overview {
-                                                max-height: 650px;
-                                                display: flex;
-                                                align-content: flex-start;
-                                                align-items: flex-start;
-                                                flex-wrap: wrap;
-                                                flex-direction: column;
+                                                column-width: 186px;
+                                                column-gap: 0;
                                             }
 
                                             .column {
-                                                padding: 6px;
+                                                padding: 6px 3px;
                                                 font-size: 14px;
                                                 font-family: "Decorative";
                                                 color: burlywood;
+                                                break-inside: avoid;
+                                            }
+
+                                            #overviewColumn {
+                                                flex: 1 1 0;
+                                                min-width: 372px;
+                                                margin-left: 8px;
+                                            }
+
+                                            #shareSection {
+                                                display: flex;
+                                                gap: 4px;
+                                                margin-bottom: 2px;
+                                            }
+
+                                            #copyButton {
+                                                height: auto;
+                                                min-width: 115px;
+                                            }
+
+                                            .overviewToolbar {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .overviewToolbar button {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                            }
+
+                                            .overviewToolbar favourite {
+                                                top: -1px;
+                                                max-height: 12px;
+                                            }
+
+                                            #toggleButton {
+                                                white-space: nowrap;
+                                            }
+
+                                            #overviewColumn.overviewHidden {
+                                                flex: 0 0 auto;
+                                                min-width: 0;
+                                            }
+
+                                            #overviewColumn.overviewHidden .button-random {
+                                                display: none;
+                                            }
+
+                                            @media (min-width: 880px) {
+                                                .factioncreator.overviewHidden {
+                                                    display: grid;
+                                                    grid-template-columns: 1fr auto minmax(max-content, 1fr);
+                                                }
+
+                                                .factioncreator.overviewHidden #factioncreator {
+                                                    grid-column: 2;
+                                                }
+
+                                                .factioncreator.overviewHidden #overviewColumn {
+                                                    grid-column: 3;
+                                                    justify-self: start;
+                                                }
                                             }
 
                                             .overview_list_entry {
@@ -384,8 +555,10 @@
                                                 min-width: 180px;
                                                 min-height: 30px;
                                                 max-width: 180px;
-                                                text-overflow: ellipsis;
-                                                white-space: nowrap;
+                                                align-items: center;
+                                                gap: 4px;
+                                                text-align: left;
+                                                overflow-wrap: anywhere;
                                                 border-width: 3px;
                                                 border-style: solid;
                                                 border-image: url(/aow4db/Icons/9slicetooltip.png);
@@ -396,6 +569,34 @@
 
                                                 font-size: 12px;
                                                 color: white;
+                                            }
+
+                                            .overviewTier {
+                                                flex-shrink: 0;
+                                                width: 22px;
+                                            }
+
+                                            .provinceIcon {
+                                                top: 0;
+                                                flex-shrink: 0;
+                                                width: 16px;
+                                                height: 18px;
+                                                object-fit: contain;
+                                            }
+
+                                            .overviewHeading {
+                                                display: flex;
+                                                align-items: center;
+                                                gap: 4px;
+                                                margin-bottom: 4px;
+                                            }
+
+                                            .overviewHeading caststrategic,
+                                            .overviewHeading casttactical,
+                                            .overviewHeading unit,
+                                            .overviewHeading structure,
+                                            .overviewHeading siegehealthdamage {
+                                                top: 0;
                                             }
 
                                             .overview_list_entry.highlighted {
@@ -418,15 +619,23 @@
                                                 border: none;
                                             }
 
+                                            .AddSubtract.AddSubtractDown,
+                                            .AddSubtract.AddSubtractDown:hover {
+                                                margin-top: -6px;
+                                            }
+
                                             .sortingButton:hover {
                                                 background-color: dimgrey;
                                             }
 
+                                            .tome-remove-btn,
+                                            .tome-warning-icon {
+                                                position: absolute;
+                                                top: -15px;
+                                                right: 2px;
+                                            }
                                             .tome-remove-btn {
                                                 display: none;
-                                                position: absolute;
-                                                top: -18px;
-                                                right: 2px;
                                                 color: #ccc;
                                                 font-size: 13px;
                                                 font-weight: bold;
@@ -440,31 +649,35 @@
                                             .tome-button-small::before {
                                                 content: '';
                                                 position: absolute;
-                                                top: -18px;
+                                                top: -15px;
                                                 left: 0;
                                                 right: 0;
-                                                height: 18px;
+                                                height: 15px;
                                             }
                                             .tome-button-small:hover .tome-remove-btn {
                                                 display: block;
+                                            }
+                                            .tome-button-small:hover .tome-warning-icon {
+                                                display: none;
                                             }
                                             .tome-remove-btn:hover {
                                                 color: #ff6666;
                                             }
                                             .tome-warning-icon {
-                                                position: absolute;
-                                                top: -18px;
-                                                left: 2px;
-                                                font-size: 12px;
+                                                width: 19px;
+                                                line-height: 19px;
+                                                text-align: center;
+                                                font-size: 15px;
                                                 font-weight: bold;
                                                 color: #e05252;
-                                                pointer-events: none;
-                                                z-index: 10;
                                                 text-shadow: 0 0 3px #000;
                                             }
-                                            .tome-invalid {
-                                                outline: 2px solid #e05252;
-                                                outline-offset: 3px;
+                                            .tome-invalid > img {
+                                                filter: grayscale(1) brightness(0.6) drop-shadow(0 0 1px #e05252)
+                                                    drop-shadow(0 0 1px #e05252) drop-shadow(0 0 5px #e05252);
+                                            }
+                                            .tome-invalid .tome-affinities {
+                                                opacity: 0.5;
                                             }
                                             .tome-add-slot {
                                                 display: inline-flex;
@@ -529,131 +742,124 @@
             <div></div>
             <div id="note"></div>
             <div id="shareSection">
-                <button class="button-random" onclick="GetQuickLink()">Make Share Link</button>
+                <button class="button-random" id="copyButton" onclick="CopyShareLink()">Make Share Link</button>
 
-                <input type="text" value="" class="inputfield" id="shareLink" style="width: 600px" />
-
-                <button class="button-random" id="copyButton" onclick="myFunction()">Copy</button><br />
-            </div>
-            <div style="display: flex; flex-direction: row; justify-content: space-around">
-                <button class="button-random" onclick="SetRandomStart(true)">Randomise</button><br />
-              
+                <input
+                    type="text"
+                    value=""
+                    class="inputfield"
+                    id="shareLink"
+                    style="width: 600px"
+                    placeholder="The share link appears here"
+                    readonly />
             </div>
         </div>
 
         <div class="factioncreator" id="capture">
             <div class="typeHolder" id="factioncreator">
                 <div class="container">
-                    <div style="height: 90px">
-                        <div class="playerSigil">
-                            <!-- <canvas id="myCanvas" class="shield" width="70" height="70" style="float:left"></canvas>
-                        <canvas class="symbol" id="myCanvas2" width="50" height="50" style="float:left"></canvas>-->
-                            <img
-                                class="shield"
-                                id="shield"
-                                src="/aow4db/Icons/Interface/Sigil.png"
-                                width="70px"
-                                height="70px" />
-                            <img class="symbol" id="symbol" src="/aow4db/Icons/Interface/symbol.png" height="45px" />
-                        </div>
+                    <div>
                         <!--  <button class="test" id="shieldColor" onclick="ChangeShieldCol()"> </button>
                     <button class="test" id="symbolColor" onclick="ChangeSymbolCol()"> </button>-->
-                        <div style="display: flex; flex-direction: row; justify-content: space-between">
+                        <div class="affinityRow">
+                            <div class="playerSigil">
+                                <!-- <canvas id="myCanvas" class="shield" width="70" height="70" style="float:left"></canvas>
+                            <canvas class="symbol" id="myCanvas2" width="50" height="50" style="float:left"></canvas>-->
+                                <img
+                                    class="shield"
+                                    id="shield"
+                                    src="/aow4db/Icons/Interface/Sigil.png"
+                                    width="70px"
+                                    height="70px" />
+                                <img class="symbol" id="symbol" src="/aow4db/Icons/Interface/symbol.png" height="45px" />
+                            </div>
                             <div id="currentAffinity" class="affinityText"></div>
-                            <div>
-                                Extra Affinity Points
-                                <div
-                                    id="extraAffinity"
-                                    style="
-                                        max-width: 300px;
-                                        display: flex;
-                                        justify-content: space-evenly;
-                                        background-color: #f0f8ff2b;
-                                        position: relative;
-                                    ">
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraOrder"></div>
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('order','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('order','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                            <span class="extraAffinityLabel">Extra Affinity Points</span>
+                            <div id="extraAffinity">
+                                <div class="extraAffinityItem">
+                                    <div id="extraOrder"></div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('order','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('order','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
+                                </div>
 
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraChaos"></div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraChaos"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('chaos','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('chaos','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('chaos','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
+                                </div>
 
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraNature"></div>
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('nature','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('nature','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraNature"></div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('nature','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('nature','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraShadow"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraShadow"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('shadow','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('shadow','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('shadow','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraMaterium"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraMaterium"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('materium','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('materium','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('materium','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('materium','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
-                                    <div style="display: flex; height: 50px">
-                                        <div id="extraAstral"></div>
+                                </div>
+                                <div class="extraAffinityItem">
+                                    <div id="extraAstral"></div>
 
-                                        <div style="display: flex; flex-direction: column">
-                                            <button class="AddSubtract" onclick="AddExtra('astral','⮝')">
-                                                <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
-                                            </button>
-                                            <button class="AddSubtract" onclick="AddExtra('astral','⮟')">
-                                                <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
-                                            </button>
-                                        </div>
+                                    <div class="extraAffinityArrows">
+                                        <button class="AddSubtract" onclick="AddExtra('astral','⮝')">
+                                            <img src="/aow4db/Icons/Interface/arrow_up.png" width="15px" />
+                                        </button>
+                                        <button class="AddSubtract AddSubtractDown" onclick="AddExtra('astral','⮟')">
+                                            <img src="/aow4db/Icons/Interface/arrow_down.png" width="15px" />
+                                        </button>
                                     </div>
                                 </div>
                             </div>
+                            <button class="button" id="randomiseButton" title="Randomise" onclick="SetRandomStart(true)">
+                                <img src="/aow4db/Icons/Interface/randomise_dice.svg" width="34" height="34" />
+                            </button>
                         </div>
-                        <br />
                         <hr />
                     </div>
 
                     <div class="subDivider">
-                        <div style="width: 280px">
+                        <div>
                             <div class="subSubDiv">
-                                <div style="min-height: 200px">
+                                <div>
                                     <span class="small_title"> Ruler</span>
                                     <input
                                         type="text"
@@ -690,15 +896,16 @@
                                             id="originButtonTome"
                                             onclick="SetupButtons(event,'Tome')"></button>
                                     </div>
-                                    <br /><br />
                                     <div id="buttonContainer7">
-                                        <span class="small_title"> Ascension</span>
-                                        <button
-                                            style="float: right; color: red"
-                                            class="button"
-                                            onclick="ClearAscensionSkill()">
-                                            <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
-                                        </button>
+                                        <div class="sectionHeading">
+                                            <span class="small_title"> Ascension</span>
+                                            <button
+                                                class="button heading-clear-btn"
+                                                title="Clear ascension"
+                                                onclick="ClearAscensionSkill()">
+                                                <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
+                                            </button>
+                                        </div>
                                         <button
                                             class="button-inset"
                                             id="originButtonAscension"
@@ -709,15 +916,16 @@
                                                 height="20px" />
                                         </button>
                                     </div>
-                                    <br /><br />
                                     <div id="buttonContainer15">
-                                        <span class="small_title"> Ambition</span>
-                                        <button
-                                            style="float: right; color: red"
-                                            class="button"
-                                            onclick="ClearAmbition()">
-                                            <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
-                                        </button>
+                                        <div class="sectionHeading">
+                                            <span class="small_title"> Ambition</span>
+                                            <button
+                                                class="button heading-clear-btn"
+                                                title="Clear ambition"
+                                                onclick="ClearAmbition()">
+                                                <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" />
+                                            </button>
+                                        </div>
                                         <button
                                             class="button-inset"
                                             id="originButtonAmbition"
@@ -747,8 +955,8 @@
                             </div>-->
                         </div>
 
-                        <div style="width: 300px">
-                            <div class="subSubDiv" style="min-height: 200px">
+                        <div>
+                            <div class="subSubDiv">
                                 <span class="small_title"> Race</span>
                                 <input
                                     type="text"
@@ -824,40 +1032,44 @@
 
                         <span class="small_title"> Tome Path</span>
 
-                        <button style="float: right; color: red" class="button" onclick="ClearTomePath()">
+                        <button style="float: right; color: red; gap: 4px" class="button" onclick="ClearTomePath()">
                             <img src="/aow4db/Icons/Interface/CloseX.png" height="20px" /> Clear All
                         </button>
                         <br />
                         <div
-                            style="display: grid; grid-template-columns: repeat(8, 2fr); margin: 15px"
+                            style="display: grid; grid-template-columns: repeat(8, 2fr); row-gap: 20px; margin: 15px"
                             id="tomePathButton"></div>
                     </div>
                 </div>
                  
             </div>
-             <button class="button-overview" style="left: 0px" id="toggleButton">◀ Hide Overview</button>
-            <div style="color: white; display: block" id="overviewPanel">
-                <button class="button-random" onclick="ResetHighlights()" id="toggleButton1">
-                    Reset <favourite></favourite>
-                </button>
-                <button class="button-random" onclick="ShowHideUnFavs()" id="toggleButton2">
-                    Show/Hide non-<favourite></favourite>
-                </button>
-                <p><span id="active-indices"></span></p>
-                <div class="overview" id="mainoverview">
-                    <div class="column" id="overviewHeroSkillsHolder"></div>
-                    <div class="column" id="overviewPassivesHolder"></div>
-                    <div class="column" id="overviewSummonHolder"></div>
-                    <div class="column" id="overviewCombatSpellsHolder"></div>
-                    <div class="column" id="overviewTransformationsHolder"></div>
-                    <div class="column" id="overviewEnchantmentsHolder"></div>
-                    <div class="column" id="overviewOtherSpellHolder"></div>
+            <div id="overviewColumn">
+                <div class="overviewToolbar">
+                    <button class="button-overview" style="left: 0px" id="toggleButton">◀ Hide Overview</button>
+                    <button class="button-random" onclick="ResetHighlights()" id="toggleButton1">
+                        Reset <favourite></favourite>
+                    </button>
+                    <button class="button-random" onclick="ShowHideUnFavs()" id="toggleButton2">
+                        Show/Hide non-<favourite></favourite>
+                    </button>
+                </div>
+                <div style="color: white; display: block" id="overviewPanel">
+                    <p><span id="active-indices"></span></p>
+                    <div class="overview" id="mainoverview">
+                        <div class="column" id="overviewHeroSkillsHolder"></div>
+                        <div class="column" id="overviewPassivesHolder"></div>
+                        <div class="column" id="overviewSummonHolder"></div>
+                        <div class="column" id="overviewCombatSpellsHolder"></div>
+                        <div class="column" id="overviewTransformationsHolder"></div>
+                        <div class="column" id="overviewEnchantmentsHolder"></div>
+                        <div class="column" id="overviewOtherSpellHolder"></div>
 
-                    <div class="column" id="overviewUnitsHolder"></div>
-                    <div class="column" id="overviewUpgradesHolder"></div>
-                    <div class="column" id="overviewSPIHolder"></div>
-                    <div class="column" id="overviewSiegeHolder"></div>
-                    <div class="column" id="overviewEmpireHolder"></div>
+                        <div class="column" id="overviewUnitsHolder"></div>
+                        <div class="column" id="overviewUpgradesHolder"></div>
+                        <div class="column" id="overviewSPIHolder"></div>
+                        <div class="column" id="overviewSiegeHolder"></div>
+                        <div class="column" id="overviewEmpireHolder"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1065,30 +1277,46 @@
                 range.insertNode(span);
                 range.collapse(false);
             }
-            function myFunction() {
-                // Get the text field
-                var copyText = document.getElementById("shareLink");
+            function CopyShareLink() {
+                GetQuickLink();
 
-                // Select the text field
-                copyText.select();
-                copyText.setSelectionRange(0, 99999); // For mobile devices
+                var linkField = document.getElementById("shareLink");
+                linkField.select();
+                linkField.setSelectionRange(0, 99999); // For mobile devices
 
-                // Copy the text inside the text field
-                navigator.clipboard.writeText(copyText.value);
+                var copyButton = document.getElementById("copyButton");
+                function showCopyResult(text) {
+                    copyButton.textContent = text;
+                    setTimeout(function () {
+                        copyButton.textContent = "Make Share Link";
+                    }, 2000);
+                }
 
-                // Alert the copied text
-                // alert("Copied the text: " + copyText.value);
+                navigator.clipboard.writeText(linkField.value).then(
+                    function () {
+                        showCopyResult("Copied!");
+                    },
+                    function () {
+                        showCopyResult("Press Ctrl+C");
+                    }
+                );
             }
 
             document.getElementById("toggleButton").addEventListener("click", function (event) {
                 const panel = document.getElementById("overviewPanel");
+                const column = document.getElementById("overviewColumn");
+                const layout = document.getElementById("capture");
 
                 if (panel.style.display === "none" || panel.style.display === "") {
                     event.target.innerHTML = "◀ Hide Overview";
                     panel.style.display = "block"; // Show the panel
+                    column.classList.remove("overviewHidden");
+                    layout.classList.remove("overviewHidden");
                 } else {
                     event.target.innerHTML = "▶ Show Overview";
                     panel.style.display = "none"; // Hide the panel
+                    column.classList.add("overviewHidden");
+                    layout.classList.add("overviewHidden");
                 }
             });
 

@@ -737,6 +737,7 @@ function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
     // buttonText.innerHTML += origin.name;
     var affinity = "";
     let affinityText = document.createElement("div");
+    affinityText.className = "tome-affinities";
     affinityText.style = "position: relative;left: -3px;top: -80px;";
 
     //console.log(origin);
@@ -1485,6 +1486,10 @@ function createImage(type, origin) {
             break;*/
     }
 
+    if (type === "Origin" || type === "SubType") {
+        image.className = "rulerPortrait";
+    }
+
     return image;
 }
 
@@ -1589,6 +1594,10 @@ function createButtonText(origin, type) {
 
     if (listOfPantheonTraits.includes(origin.id)) {
         span.innerHTML += " <pantheon></pantheon>";
+    }
+
+    for (const icon of span.children) {
+        icon.classList.add("labelIcon");
     }
 
     if (type === "Signature" && "hero_property" in origin) {
@@ -2242,6 +2251,7 @@ function ShowCombatSpellsOverview(list) {
 
         // Create a human-friendly section title
         const heading = document.createElement("div");
+        heading.className = "overviewHeading";
         heading.innerHTML = type.replaceAll("<hyperlink>", ""); // helper function
         section.appendChild(heading);
 
@@ -2275,14 +2285,16 @@ function applyTextColor(element, colors) {
 function CreateSpellIcon(listEntry, colorEntry) {
     // var Color = ["green", "blue"];
     var spell = document.createElement("button");
+    var Color = [];
     if ("affinities" in colorEntry) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
+        Color = GetColors(colorEntry.affinities);
     }
+    applyTextColor(spell, Color);
 
     spell.className = "overview_list_entry";
     var text = document.createElement("div");
     var tier = document.createElement("div");
+    tier.className = "overviewTier";
     text.innerHTML = " " + listEntry.name;
     tier.innerHTML = romanize(listEntry.tier) + " ";
     //tier.setAttribute("style", " top: 50%;left: 50%;");
@@ -2358,14 +2370,17 @@ function GetColors(affinity) {
 function CreateUnitIcon(listEntry, colorEntry) {
     const listEntryLoc = findBy(jsonUnitsLocalized, "resid", listEntry.resid);
     var spell = document.createElement("button");
+    var Color = [];
     if (colorEntry != null) {
-        var Color = GetColors(colorEntry.affinities);
-        applyTextColor(spell, Color);
+        Color = GetColors(colorEntry.affinities);
     }
+    applyTextColor(spell, Color);
     spell.className = "overview_list_entry";
+    var tier = document.createElement("div");
+    tier.className = "overviewTier";
+    tier.innerHTML = romanize(listEntry.tier);
     var text = document.createElement("div");
-    text.innerHTML =
-        romanize(listEntry.tier) + " " + getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
+    text.innerHTML = getUnitTypeTag(listEntry.secondary_passives) + " " + listEntryLoc.name;
 
     // document.getElementById("hiddentooltips").appendChild(iDiv);
     var allAbilities = document.createElement("span");
@@ -2407,6 +2422,7 @@ function CreateUnitIcon(listEntry, colorEntry) {
 
     addTooltipListeners(spell, allAbilities);
 
+    spell.appendChild(tier);
     spell.appendChild(text);
     return spell;
 }
@@ -2419,7 +2435,8 @@ function ShowUnitsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    heading.innerHTML = "<br>" + "Units:<br>"; // helper function
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<unit></unit> Units"; // helper function
     section.appendChild(heading);
     for (let i = 0; i < jsonUnits.length; i++) {
         if (currentCulture.name.indexOf(jsonUnits[i].culture_name) != -1 && jsonUnits[i].id != "") {
@@ -2447,6 +2464,8 @@ function ShowUnitsOverview(list) {
 }
 
 function ShowUpgradesOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2454,9 +2473,8 @@ function ShowUpgradesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "City Structures:<br>"; // helper function
-    }
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<structure></structure> City Structures"; // helper function
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -2563,6 +2581,8 @@ function ShowHeroSkillsOverview(list) {
 }
 
 function ShowPassivesOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2570,9 +2590,8 @@ function ShowPassivesOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Passives:<br>";
-    }
+    heading.className = "overviewHeading";
+    heading.innerHTML = "Passives";
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -2604,15 +2623,16 @@ function ShowPassivesOverview(list) {
 }
 
 function ShowSPIOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
     section.classList.add("column");
 
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Special Province Impr.:<br>";
-    }
+    heading.className = "overviewHeading";
+    heading.innerHTML = "Special Province Impr.";
 
     section.appendChild(heading);
 
@@ -2647,6 +2667,11 @@ function ShowSPIOverview(list) {
                 smallIcon.setAttribute("width", "20px");
 
                 spell.appendChild(smallIcon);
+                const provinceIcon = text.firstElementChild;
+                if (provinceIcon) {
+                    provinceIcon.classList.add("provinceIcon");
+                    spell.appendChild(provinceIcon);
+                }
                 spell.appendChild(text);
                 section.append(spell);
 
@@ -2675,6 +2700,8 @@ function ShowSPIOverview(list) {
 }
 
 function ShowSiegeProjectsOverview(list) {
+    if (list.length === 0) return;
+
     var container = document.getElementById("mainoverview");
 
     const section = document.createElement("div");
@@ -2682,9 +2709,8 @@ function ShowSiegeProjectsOverview(list) {
 
     // Create a human-friendly section title
     const heading = document.createElement("div");
-    if (list.length > 0) {
-        heading.innerHTML = "Siege Projects:<br>";
-    }
+    heading.className = "overviewHeading";
+    heading.innerHTML = "<siegehealthdamage></siegehealthdamage> Siege Projects";
 
     section.appendChild(heading);
     for (let index = 0; index < list.length; index += 2) {
@@ -3944,10 +3970,10 @@ function reversLookUp(code) {
     if (names != undefined) {
         var splitNames = names.split(":");
         if (splitNames[0] != "n") {
-            document.getElementById("fname1").value = splitNames[0];
+            document.getElementById("fname1").value = splitNames[0].replaceAll("%20", " ");
         }
         if (splitNames[1] != "r") {
-            document.getElementById("fname").value = splitNames[1];
+            document.getElementById("fname").value = splitNames[1].replaceAll("%20", " ");
         }
     }
 
