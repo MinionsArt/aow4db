@@ -628,11 +628,14 @@
                                                 background-color: dimgrey;
                                             }
 
+                                            .tome-remove-btn,
+                                            .tome-warning-icon {
+                                                position: absolute;
+                                                top: -15px;
+                                                right: 2px;
+                                            }
                                             .tome-remove-btn {
                                                 display: none;
-                                                position: absolute;
-                                                top: -18px;
-                                                right: 2px;
                                                 color: #ccc;
                                                 font-size: 13px;
                                                 font-weight: bold;
@@ -646,31 +649,35 @@
                                             .tome-button-small::before {
                                                 content: '';
                                                 position: absolute;
-                                                top: -18px;
+                                                top: -15px;
                                                 left: 0;
                                                 right: 0;
-                                                height: 18px;
+                                                height: 15px;
                                             }
                                             .tome-button-small:hover .tome-remove-btn {
                                                 display: block;
+                                            }
+                                            .tome-button-small:hover .tome-warning-icon {
+                                                display: none;
                                             }
                                             .tome-remove-btn:hover {
                                                 color: #ff6666;
                                             }
                                             .tome-warning-icon {
-                                                position: absolute;
-                                                top: -18px;
-                                                left: 2px;
-                                                font-size: 12px;
+                                                width: 19px;
+                                                line-height: 19px;
+                                                text-align: center;
+                                                font-size: 15px;
                                                 font-weight: bold;
                                                 color: #e05252;
-                                                pointer-events: none;
-                                                z-index: 10;
                                                 text-shadow: 0 0 3px #000;
                                             }
-                                            .tome-invalid {
-                                                outline: 2px solid #e05252;
-                                                outline-offset: 3px;
+                                            .tome-invalid > img {
+                                                filter: grayscale(1) brightness(0.6) drop-shadow(0 0 1px #e05252)
+                                                    drop-shadow(0 0 1px #e05252) drop-shadow(0 0 5px #e05252);
+                                            }
+                                            .tome-invalid .tome-affinities {
+                                                opacity: 0.5;
                                             }
                                             .tome-add-slot {
                                                 display: inline-flex;
@@ -1030,7 +1037,7 @@
                         </button>
                         <br />
                         <div
-                            style="display: grid; grid-template-columns: repeat(8, 2fr); row-gap: 8px; margin: 15px"
+                            style="display: grid; grid-template-columns: repeat(8, 2fr); row-gap: 20px; margin: 15px"
                             id="tomePathButton"></div>
                     </div>
                 </div>

@@ -737,6 +737,7 @@ function SetTomePathInfoSmall(buttonHolder, origin, index, isInvalid) {
     // buttonText.innerHTML += origin.name;
     var affinity = "";
     let affinityText = document.createElement("div");
+    affinityText.className = "tome-affinities";
     affinityText.style = "position: relative;left: -3px;top: -80px;";
 
     //console.log(origin);
